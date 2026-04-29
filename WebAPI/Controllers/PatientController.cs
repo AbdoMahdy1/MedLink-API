@@ -2,6 +2,7 @@
 using Core.RepositoryInterfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using WebAPI.DTOs;
 
 namespace WebAPI.Controllers
 {
@@ -10,47 +11,76 @@ namespace WebAPI.Controllers
     public class PatientController : ControllerBase
     {
         private readonly IPatientRepository patientRepo;
-        
+
         public PatientController(IPatientRepository patientRepository)
         {
             patientRepo = patientRepository;
         }
 
-        [HttpGet("{id:string}")]
+
+
+        [HttpGet("Get-Patient-By-Id/{id}")]
         public IActionResult GetById(string id)
         {
             Patient patient = patientRepo.GetById(id);
-            if(patient != null)
+            if (patient != null)
             {
-                return Ok(patient);
+                PatientDto patientDto = new PatientDto
+                {
+                    Name = patient.Name,
+                    PhoneNumber = patient.PhoneNumber,
+                    Email = patient.Email,
+                    Address = patient.Address,
+                    Age = patient.Age,
+                    Gender = patient.Gender,
+                };
+                return Ok(patientDto);
             }
             return NotFound();
         }
 
-        [HttpGet("{Name:alpha}")]
+        [HttpGet("Get-patient-by-name/{name}")]
         public IActionResult GetByName(string name)
         {
             Patient patient = patientRepo.GetByUsername(name);
             if(patient != null)
             {
-                return Ok(patient);
+                PatientDto patientDto = new PatientDto
+                {
+                    Name = patient.Name,
+                    PhoneNumber = patient.PhoneNumber,
+                    Email = patient.Email,
+                    Address = patient.Address,
+                    Age = patient.Age,
+                    Gender = patient.Gender,
+                };
+                return Ok(patientDto);
             }
             return NotFound();
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Create(Patient patient)
+        [HttpPost("Add-Patient")]
+        public IActionResult Create(PatientDto patientDto)
         {
-            if (patient != null)
+            if (patientDto != null)
             {
+                Patient patient = new Patient
+                {
+                    Id = Guid.NewGuid().ToString(),
+                    Name = patientDto.Name,
+                    PhoneNumber = patientDto.PhoneNumber,
+                    Email = patientDto.Email,
+                    Address = patientDto.Address,
+                    Age = patientDto.Age,
+                    Gender = patientDto.Gender,
+                };
                 patientRepo.Add(patient);
                 return CreatedAtAction(nameof(GetById), new {id = patient.Id}, patient);
             }
             return BadRequest();
         }
 
-        [HttpPut("{id:alpha}")]
+        [HttpPut("Edit-Patient-info/{id}")]
         public IActionResult Update(Patient NewPatient)
         {
             var patient = patientRepo.GetById(NewPatient.Id);

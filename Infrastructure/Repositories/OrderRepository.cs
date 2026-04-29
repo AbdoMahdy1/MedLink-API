@@ -19,16 +19,20 @@ namespace Infrastructure.Repositories
         public void Add(Order order)
         {
             Context.Orders.Add(order);
+            Context.SaveChanges();
         }
 
         public void Delete(Order order)
         {
             Context.Orders.Remove(order);
+            Context.SaveChanges();
         }
 
-        public List<Order> GetAll()
+        public List<Order> GetAllByNurseId(string id)
         {
-            var Orders = Context.Orders.ToList();
+            var Orders = Context.Orders
+                .Where(o => o.NurseId == id)
+                .ToList();
             return Orders;
         }
 
@@ -40,6 +44,7 @@ namespace Infrastructure.Repositories
         public void Update(Order order)
         {
             Context.Orders.Update(order);
+            Context.SaveChanges();
         }
     }
 }

@@ -19,11 +19,13 @@ namespace Infrastructure.Repositories
         public void Add(Review review)
         {
             Context.Reviews.Add(review);
+            Context.SaveChanges();
         }
 
         public void Delete(Review review)
         {
             Context.Reviews.Remove(review);
+            Context.SaveChanges();
         }
 
         public List<Review> GetAll()
@@ -40,6 +42,7 @@ namespace Infrastructure.Repositories
         public void Update(Review review)
         {
             Context.Reviews.Update(review);
+            Context.SaveChanges();
         }
     }
 }

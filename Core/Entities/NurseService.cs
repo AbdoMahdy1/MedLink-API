@@ -16,5 +16,10 @@ namespace Core.Entities
 
         public Nurse Nurse { get; set; }
         public List<Order> Orders { get; set; }
+
+        public NurseService()
+        {
+            Id = Guid.NewGuid().ToString();
+        }
     }
 }

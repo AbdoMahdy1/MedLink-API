@@ -18,5 +18,11 @@ namespace Core.Entities
 
         public Patient Patient { get; set; }
         public Nurse Nurse { get; set; }
+
+        public Review()
+        {
+            Id = Guid.NewGuid().ToString();
+            Date = DateTime.UtcNow;
+        }
     }
 }

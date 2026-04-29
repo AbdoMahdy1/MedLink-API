@@ -40,9 +40,9 @@ namespace Infrastructure.Repositories
             return Context.Nurses.FirstOrDefault(n => n.Id == id);
         }
 
-        public Nurse GetByUserName(string username)
+        public Nurse GetByName(string name)
         {
-            return Context.Nurses.FirstOrDefault(n => n.Name == username);
+            return Context.Nurses.FirstOrDefault(n => n.Name == name);
         }
 
         public void Update(Nurse nurse)

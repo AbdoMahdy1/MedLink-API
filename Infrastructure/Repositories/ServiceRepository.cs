@@ -19,11 +19,13 @@ namespace Infrastructure.Repositories
         public void Add(NurseService service)
         {
             Context.Add(service);
+            Context.SaveChanges();
         }
 
         public void Delete(NurseService service)
         {
             Context.Remove(service);
+            Context.SaveChanges();
         }
 
         public List<NurseService> GetAll()
@@ -40,6 +42,7 @@ namespace Infrastructure.Repositories
         public void Update(NurseService service)
         {
             Context.NurseServices.Update(service);
+            Context.SaveChanges();
         }
     }
 }

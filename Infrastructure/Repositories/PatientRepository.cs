@@ -1,6 +1,7 @@
 ﻿using Core.Entities;
 using Core.RepositoryInterfaces;
 using Infrastructure.Data;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,11 +20,13 @@ namespace Infrastructure.Repositories
         public void Add(Patient patient)
         {
             Context.Add(patient);
+            Context.SaveChanges();
         }
 
         public void Delete(Patient patient)
         {
             Context.Remove(patient);
+            Context.SaveChanges();
         }
 
         public Patient GetById(string id)
@@ -39,6 +42,7 @@ namespace Infrastructure.Repositories
         public void Update(Patient patient)
         {
             Context.Update(patient);
+            Context.SaveChanges();
         }
     }
 }

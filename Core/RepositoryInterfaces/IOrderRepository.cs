@@ -9,7 +9,7 @@ namespace Core.RepositoryInterfaces
 {
     public interface IOrderRepository
     {
-        List<Order> GetAll();
+        List<Order> GetAllByNurseId(string id);
         Order GetById(string id);
         void Add(Order order);
         void Update(Order order);

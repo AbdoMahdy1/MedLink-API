@@ -23,5 +23,7 @@ namespace Core.Entities
         public List<Order> Orders { get; set; }
         public List<Review> Reviews { get; set; }
 
+        public AppUser User { get; set; }
+
     }
 }

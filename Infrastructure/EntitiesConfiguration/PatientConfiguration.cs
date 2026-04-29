@@ -40,6 +40,11 @@ namespace Infrastructure.EntitiesConfiguration
                 .IsRequired()
                 .HasMaxLength(10);
 
+            P.HasOne(p => p.User)
+                .WithOne()
+                .HasForeignKey<Patient>(p => p.Id)
+                .OnDelete(DeleteBehavior.Restrict);
+
             P.HasMany(p => p.Orders)
                 .WithOne(o => o.Patient)
                 .HasForeignKey(o => o.PatientId)

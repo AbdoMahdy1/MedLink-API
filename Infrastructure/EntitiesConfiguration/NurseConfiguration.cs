@@ -45,6 +45,11 @@ namespace Infrastructure.EntitiesConfiguration
             N.Property(n => n.Experience)
                 .IsRequired();
 
+            N.HasOne(n => n.User)
+                .WithOne()
+                .HasForeignKey<Nurse>(n => n.Id)
+                .OnDelete(DeleteBehavior.Restrict);
+
             N.HasMany(n => n.NurseServices)
                 .WithOne(ns => ns.Nurse)
                 .HasForeignKey(ns => ns.NurseId)

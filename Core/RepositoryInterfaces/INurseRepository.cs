@@ -11,7 +11,7 @@ namespace Core.RepositoryInterfaces
     {
         List<Nurse> GetAll();
         Nurse GetById(string id);
-        Nurse GetByUserName(string username);
+        Nurse GetByName(string name);
         void Add(Nurse nurse);
         void Update(Nurse nurse);
         void Delete(Nurse nurse);

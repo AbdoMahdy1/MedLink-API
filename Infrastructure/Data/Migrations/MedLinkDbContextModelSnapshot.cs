@@ -22,7 +22,7 @@ namespace Infrastructure.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Core.Models.AppUser", b =>
+            modelBuilder.Entity("Core.Entities.AppUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -46,6 +46,10 @@ namespace Infrastructure.Data.Migrations
 
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
@@ -87,7 +91,7 @@ namespace Infrastructure.Data.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Models.Nurse", b =>
+            modelBuilder.Entity("Core.Entities.Nurse", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -131,7 +135,7 @@ namespace Infrastructure.Data.Migrations
                     b.ToTable("Nurses", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Models.NurseService", b =>
+            modelBuilder.Entity("Core.Entities.NurseService", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -155,7 +159,7 @@ namespace Infrastructure.Data.Migrations
                     b.ToTable("NurseServices", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Models.Order", b =>
+            modelBuilder.Entity("Core.Entities.Order", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -213,7 +217,7 @@ namespace Infrastructure.Data.Migrations
                     b.ToTable("Orders", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Models.Patient", b =>
+            modelBuilder.Entity("Core.Entities.Patient", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -251,7 +255,7 @@ namespace Infrastructure.Data.Migrations
                     b.ToTable("Patients", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Models.Review", b =>
+            modelBuilder.Entity("Core.Entities.Review", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -416,9 +420,20 @@ namespace Infrastructure.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Models.NurseService", b =>
+            modelBuilder.Entity("Core.Entities.Nurse", b =>
                 {
-                    b.HasOne("Core.Models.Nurse", "Nurse")
+                    b.HasOne("Core.Entities.AppUser", "User")
+                        .WithOne()
+                        .HasForeignKey("Core.Entities.Nurse", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Core.Entities.NurseService", b =>
+                {
+                    b.HasOne("Core.Entities.Nurse", "Nurse")
                         .WithMany("NurseServices")
                         .HasForeignKey("NurseId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -427,21 +442,21 @@ namespace Infrastructure.Data.Migrations
                     b.Navigation("Nurse");
                 });
 
-            modelBuilder.Entity("Core.Models.Order", b =>
+            modelBuilder.Entity("Core.Entities.Order", b =>
                 {
-                    b.HasOne("Core.Models.Nurse", "Nurse")
+                    b.HasOne("Core.Entities.Nurse", "Nurse")
                         .WithMany("Orders")
                         .HasForeignKey("NurseId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Core.Models.NurseService", "NurseService")
+                    b.HasOne("Core.Entities.NurseService", "NurseService")
                         .WithMany("Orders")
                         .HasForeignKey("NurseServiceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Core.Models.Patient", "Patient")
+                    b.HasOne("Core.Entities.Patient", "Patient")
                         .WithMany("Orders")
                         .HasForeignKey("PatientId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -454,15 +469,26 @@ namespace Infrastructure.Data.Migrations
                     b.Navigation("Patient");
                 });
 
-            modelBuilder.Entity("Core.Models.Review", b =>
+            modelBuilder.Entity("Core.Entities.Patient", b =>
                 {
-                    b.HasOne("Core.Models.Nurse", "Nurse")
+                    b.HasOne("Core.Entities.AppUser", "User")
+                        .WithOne()
+                        .HasForeignKey("Core.Entities.Patient", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Core.Entities.Review", b =>
+                {
+                    b.HasOne("Core.Entities.Nurse", "Nurse")
                         .WithMany("Reviews")
                         .HasForeignKey("NurseId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Core.Models.Patient", "Patient")
+                    b.HasOne("Core.Entities.Patient", "Patient")
                         .WithMany("Reviews")
                         .HasForeignKey("PatientId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -484,7 +510,7 @@ namespace Infrastructure.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Core.Models.AppUser", null)
+                    b.HasOne("Core.Entities.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -493,7 +519,7 @@ namespace Infrastructure.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Core.Models.AppUser", null)
+                    b.HasOne("Core.Entities.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -508,7 +534,7 @@ namespace Infrastructure.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Core.Models.AppUser", null)
+                    b.HasOne("Core.Entities.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -517,14 +543,14 @@ namespace Infrastructure.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Core.Models.AppUser", null)
+                    b.HasOne("Core.Entities.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Core.Models.Nurse", b =>
+            modelBuilder.Entity("Core.Entities.Nurse", b =>
                 {
                     b.Navigation("NurseServices");
 
@@ -533,12 +559,12 @@ namespace Infrastructure.Data.Migrations
                     b.Navigation("Reviews");
                 });
 
-            modelBuilder.Entity("Core.Models.NurseService", b =>
+            modelBuilder.Entity("Core.Entities.NurseService", b =>
                 {
                     b.Navigation("Orders");
                 });
 
-            modelBuilder.Entity("Core.Models.Patient", b =>
+            modelBuilder.Entity("Core.Entities.Patient", b =>
                 {
                     b.Navigation("Orders");
 
